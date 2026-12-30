@@ -234,7 +234,7 @@ def belly(k, f, r, engine=True):
         L = r - f
         for i, (x0, x1, y0, y1) in enumerate(((.62, 1.05, .30, .50), (.62, 1.05, .56, .78), (1.12, L - 1.02, .30, .42), (1.12, L - 1.02, .64, .78))):
             if x1 > x0 + .1: press(f"FloorPress{i}", f + x0, f + x1, y0, y1, .202)
-        for i, x in enumerate((f + .52, r - .52)): k.add(f"Crossmember{i}", Z(sweep(np.array([[x, y, .235 + .02 * np.cos(y * 4)] for y in np.linspace(0, .84, 24)]), np.tile([0, 0, -1.0], (24, 1)), rrect(.09, .045, .012, 3))), "castiron", where=q); bolts(k, f"CrossBolts{i}", [(x, .30), (x, .60), (x, .78)], .212)
+        for i, x in enumerate((f + .52, r - .52)): k.add(f"Crossmember{i}", Z(sweep(np.array([[x, y, .235 + .02 * np.cos(y * 4)] for y in np.linspace(0, .84, 24)]), np.tile([0, 0, -1.0], (24, 1)), rrect(.09, .045, .012, 3))), "castiron", where=q); [bolts(k, f"CrossBolts{i}{j}", [(x, y)], .2115 + .02 * np.cos(y * 4)) for j, y in enumerate((.42, .60, .78))]
         k.add("Radiator", Z(sh.move(sh.blob((.10, .92, .10), (.1, .15), (20, 30)), (f - .62, 0, .33))), "alloy", both=False, where=q); k.add("SwayBar", Z(sh.pipe(f"{f - .30},0,.27 {f - .30},.44,.27 {f - .10},.60,.28", .014)), "steel_dark", where=q)
         for i, (y, m) in enumerate(((.845, "steel_dark"), (.862, "black"), (.878, "steel_dark"))): k.add(f"BrakeLine{i}", Z(sh.pipe(f"{f + .10},.50,.30 {f + .40},{y},.225 {f + .8},{y},.200 {r - .8},{y},.200 {r - .40},{y - .06},.225 {r - .12},.52,.30", .005)), m, where=q)
         k.add("Harness", Z(sh.pipe(f"{f - .40},.18,.33 {f - .12},.34,.33 {f + .20},.30,.34 {f + .5},.40,.30", .013)), "black", where=q); k.add("Hose", Z(sh.pipe(f"{f - .56},.36,.34 {f - .34},.30,.31 {f - .10},.20,.30", .022)), "rubber", where=q)

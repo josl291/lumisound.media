@@ -9,7 +9,7 @@ def finish(path):
 def make(n):
     t = time.time(); m = importlib.import_module("spec_" + n); bl.reset(); k = Kit(m, mats.library(m.COLORS)); m.build(k); print(f"{n}: built in {time.time() - t:.0f}s, {k.count:,} vertices, {len(bpy.data.objects)} objects", flush=True); return m, k
 if __name__ == "__main__":
-    n = sys.argv[1]; views = sys.argv[2].split(",") if len(sys.argv) > 2 else []; sc = float(sys.argv[3]) if len(sys.argv) > 3 else 1; sm = int(sys.argv[4]) if len(sys.argv) > 4 else 48; out = os.environ.get("OUT", HERE + "/renders")
+    n = sys.argv[1]; views = [v for v in sys.argv[2].split(",") if v] if len(sys.argv) > 2 else []; sc = float(sys.argv[3]) if len(sys.argv) > 3 else 1; sm = int(sys.argv[4]) if len(sys.argv) > 4 else 48; out = os.environ.get("OUT", HERE + "/renders")
     m, k = make(n); os.makedirs(out, exist_ok=True); c = (k.b.x0 + k.b.x1) / 2; u = "under" in views; st = bl.studio(c, under=u); C = cameras(m, k)
     for v in views:
         bl.mood(v == 'top', v == 'under')

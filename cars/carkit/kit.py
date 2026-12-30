@@ -51,7 +51,7 @@ class Kit:
         return k.add(name, panel(chart or k.W, poly, h or k.h, lift, edge, **kw), mat, where=where)
     def split(k, poly, names, mat, chart=None, edge=0.014, minarea=4e-4, h=None):
         """cut a region along its shut lines; names = {part name: point inside it in chart coordinates}"""
-        chart = chart or k.W; g = k.gw if chart is k.W else k.gt; h = h or .008  # fine enough for the narrow arch lips
+        chart = chart or k.W; g = k.gw if chart is k.W else k.gt; h = h or getattr(k.m, "PAINT_H", .008)  # fine enough for the narrow arch lips
         parts = polys(poly.difference(shapely.union_all(g)) if g else poly); left = []
         got = {n: [] for n in names}
         for p in parts:
@@ -60,6 +60,9 @@ class Kit:
         for n, q in got.items():
             if q: k.skin(n, shapely.union_all(q), mat(n) if callable(mat) else mat, chart, edge=edge, h=h)
         return got
+    def over(k, view, text):
+        """a traced outline as seen from above, to cut it out of the top panels where it climbs over the shoulder"""
+        P = resample(k.pts(view, text), .006, closed=True, keep=60); return sg.Polygon(k.T.inv(P)).buffer(0)
     def at(k, view, x, y):
         P = k.pts(view, [(x, y), (x + .01, y)])[:1]; return k.W.inv(P)[0]
     # ---- trim and holes

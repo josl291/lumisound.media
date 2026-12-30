@@ -22,3 +22,4 @@ Needs Python 3.13.
 
 The arguments are the car, the views, the picture size and the samples per pixel. For a quick look use `0.5 6`.
 Render `under` in its own run, because it uses different studio lights.
+`python check_bolts.py wrx` measures every underside bolt against the plate above it.
